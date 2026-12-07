@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Security rules for Happy Secret Room (lab project, no login).
+// Only the "watchlist" collection is open, and every write must have the
+// expected fields with valid values. Everything else is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function validWatchItem(data) {
+      return data.keys().hasAll(['title', 'genre', 'platform', 'priority', 'reason'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 80
+        && data.genre is string && data.genre.size() >= 1 && data.genre.size() <= 30
+        && data.platform in ['Netflix', 'Disney+', 'Prime Video', 'Cinema', 'Other']
+        && data.priority in ['High', 'Medium', 'Low']
+        && data.reason is string && data.reason.size() <= 200;
+    }
+
+    match /watchlist/{itemId} {
+      allow read, delete: if true;
+      allow create, update: if validWatchItem(request.resource.data);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

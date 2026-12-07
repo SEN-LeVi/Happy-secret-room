@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Happy Secret Room",
+    "slug": "happy-secret-room",
+    "version": "1.0.0",
+    "scheme": "happysecretroom",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#120E1F",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.azzehgroup.happysecretroom"
+    },
+    "android": {
+      "package": "com.azzehgroup.happysecretroom",
+      "adaptiveIcon": {
+        "backgroundColor": "#120E1F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Happy Secret Room uses the camera so you can snap a movie poster or ticket as a quick visual reminder. Photos are not saved or uploaded.",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}
